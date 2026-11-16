@@ -39,12 +39,12 @@ def build_class_index(df, label_col="localization"):
         class_to_indices[label].append(idx)
     return class_to_indices
 
-# %%
-df = pd.read_csv(r"C:\Users\josh2\OneDrive\Desktop\CMU Fall 26\02-601 Programming for Scientists\02601-Project\deeploc_data_onehot.csv")
-print(df['subcellular_location'].value_counts())
+# # %%
+# df = pd.read_csv(r"C:\Users\josh2\OneDrive\Desktop\CMU Fall 26\02-601 Programming for Scientists\02601-Project\deeploc_data_onehot.csv")
+# print(df['subcellular_location'].value_counts())
 
-class_to_indices = build_class_index(df, label_col="subcellular_location")
-print({k: len(v) for k, v in class_to_indices.items()})
+# class_to_indices = build_class_index(df, label_col="subcellular_location")
+# print({k: len(v) for k, v in class_to_indices.items()})
 
 # %%
 class CurriculumSchedule:
@@ -208,14 +208,14 @@ class ClassSampler:
         return batch_indices
 
 
-# %%
-sampler = ClassSampler(class_to_indices, CurriculumSchedule(total_epochs=100), batch_size=32)
-print(sampler.sample(epoch=10))  # Phase 1
-print("size of batch:", len(sampler.sample(epoch=10)))  # Phase 1
-print(sampler.sample(epoch=40))  # Phase 2
-print("size of batch:", len(sampler.sample(epoch=40)))  # Phase 2
-print(sampler.sample(epoch=80))  # Phase 3
-print("size of batch:", len(sampler.sample(epoch=80)))  # Phase 3
+# # %%
+# sampler = ClassSampler(class_to_indices, CurriculumSchedule(total_epochs=100), batch_size=32)
+# print(sampler.sample(epoch=10))  # Phase 1
+# print("size of batch:", len(sampler.sample(epoch=10)))  # Phase 1
+# print(sampler.sample(epoch=40))  # Phase 2
+# print("size of batch:", len(sampler.sample(epoch=40)))  # Phase 2
+# print(sampler.sample(epoch=80))  # Phase 3
+# print("size of batch:", len(sampler.sample(epoch=80)))  # Phase 3
 
 # %% [markdown]
 # ### **2nd training schema: Dynamic Class Re-weighting**
