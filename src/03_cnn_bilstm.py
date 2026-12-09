@@ -2,8 +2,21 @@
 import torch
 import torch.nn as nn
 
-# %%
+
 class CNNBiLSTM(nn.Module):
+    """
+    Initialize convolutional branches, a bidirectional LSTM, and a classification network for 22-channel protein inputs.
+
+    Args:
+        num_classes (int): Number of output localization classes; defaults to 10.
+        cnn_filters (int): Number of output filters in each convolutional branch; defaults to 128.
+        kernel_sizes (tuple): Odd convolutional kernel widths; defaults to (3, 5, 7).
+        lstm_hidden (int): Hidden units per LSTM direction; defaults to 256.
+        lstm_layers (int): Number of stacked LSTM layers; defaults to 1.
+        dropout (float): Dropout probability in convolutional branches and classifier; defaults to 0.3.
+    Returns:
+        None.
+    """
     def __init__(
         self,
         num_classes=10,
@@ -51,8 +64,13 @@ class CNNBiLSTM(nn.Module):
 
     def forward(self, x, mask=None):
         """
-        x: (batch, seq_len, 22)
-        mask: (batch, seq_len) with 1 for real tokens, 0 for padding
+        Compute localization logits using convolutions, a bidirectional LSTM, and global max pooling.
+
+        Args:
+            x (torch.Tensor): One-hot inputs of shape (batch_size, sequence_length, 22).
+            mask (torch.Tensor, optional): Mask applied to zero padded LSTM outputs before pooling, of shape (batch_size, sequence_length), with true values for real tokens; defaults to None.
+        Returns:
+            torch.Tensor: Unnormalized class logits of shape (batch_size, num_classes).
         """
 
         # CNN expects (batch, channels, seq_len)
