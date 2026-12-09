@@ -46,7 +46,7 @@ The original DeepLoc train/test split is retained to support comparison with pub
 
 ### Obtaining the data
 
-1. Download the DeepLoc dataset from `<DATASET URL>`.
+1. Download the DeepLoc dataset from `<https://services.healthtech.dtu.dk/services/DeepLoc-1.0/`.
 2. Place the FASTA file in the following directory:
 
 ```text
@@ -332,27 +332,6 @@ Deep-learning results may vary slightly across hardware and PyTorch versions bec
 - Sequence-based prediction cannot capture every biological factor that determines localization.
 - The model predicts one localization label per protein and may not adequately represent proteins that function in multiple compartments.
 
-## Authorship and AI Use
-
-Every function includes an author and reviewer designation in accordance with the course policy.
-
-Example:
-
-```python
-# Author: Josh Chen
-# Reviewer: Dhruv Patravali
-```
-
-For AI-assisted code:
-
-```python
-# Generated with assistance from <AI tool>
-# Human reviewer: Josh Chen
-# Description: <how the tool was used and what was verified>
-```
-
-AI-assisted code was reviewed, tested, and understood by the project team. A complete summary of AI use is available in `<AI_USE.md or another location>`.
-
 ## Contributors
 
 - **Josh Chen** — `<primary contributions>`
@@ -365,7 +344,3 @@ Both contributors participated in project planning, code review, scientific inte
 1. Almagro Armenteros, J. J., Sønderby, C. K., Sønderby, S. K., Nielsen, H., and Winther, O. “DeepLoc: Prediction of Protein Subcellular Localization Using Deep Learning.” *Bioinformatics*, 33(21), 3387–3395, 2017. https://doi.org/10.1093/bioinformatics/btx431
 
 2. DeepLoc dataset and project resources: `<DATASET URL>`
-
-## License
-
-This repository was developed as an academic course project. See `LICENSE` for the permitted uses of the code and documentation.
