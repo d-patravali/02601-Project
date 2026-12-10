@@ -1,4 +1,3 @@
-# %%
 from Bio import SeqIO
 import numpy as np
 import pandas as pd
@@ -17,7 +16,7 @@ train_data_path = project_root / 'data' / 'clean' / 'deeploc_train.csv'
 val_data_path = project_root / 'data' / 'clean' / 'deeploc_val.csv'
 test_data_path = project_root / 'data' / 'clean' / 'deeploc_test.csv'
 
-# %%
+
 # Author: Dhruv
 
 proteins = []
@@ -69,9 +68,8 @@ df.drop(columns=['header'], inplace=True)
 print(df.head())
 
 # %%
-df['train_test'].value_counts()
-
-# %%
+# check test/train split
+print(df['train_test'].value_counts())
 # check missing values
 print(df.isnull().sum())
 # check duplicates
